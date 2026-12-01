@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ECE Attendance Calculator | Syntarica Networks</title>
+<meta name="description" content="ECE Attendance Calculator for PVPSIT III B.Tech students. Developed by Syntarica Networks Pvt Ltd.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&family=Cinzel:wght@600&display=swap">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14171f;--mut:#667085;--bd:#e3e6ec;--gold:#d4a017;--gold2:#f2c94c;--ink:#0d0d10;--ok:#15803d;--wn:#b45309;--bad:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+/* header */
+.top{background:var(--ink);position:sticky;top:0;z-index:10;border-bottom:2px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:74px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono{width:74px;height:44px;animation:glowm 3.6s ease-in-out infinite}
+.mono .ln{stroke:url(#g);stroke-width:1.4;fill:none;stroke-dasharray:130;stroke-dashoffset:130;animation:draw 1.6s .2s ease forwards}
+.mono .s{stroke:#0d0d10;stroke-width:2.4;paint-order:stroke}
+.mono text{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:40px;fill:url(#g);opacity:0;animation:fadein .9s .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
+@keyframes glowm{50%{filter:drop-shadow(0 0 7px rgba(242,201,76,.75))}}
+.wm{font-family:Outfit,Inter,sans-serif;font-weight:700;font-size:1.65rem;line-height:1;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.wm span{display:inline-block;opacity:0;transform:translateY(16px);animation:drop .65s cubic-bezier(.2,.9,.2,1) forwards,gleam 5s ease-in-out infinite;animation-delay:calc(var(--i)*70ms + .3s),calc(var(--i)*130ms + 2.4s)}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes gleam{0%,28%,100%{color:#fff;text-shadow:none}14%{color:var(--gold2);text-shadow:0 0 16px rgba(242,201,76,.9)}}
+.sub2{font-family:Outfit,sans-serif;font-weight:600;font-size:.82rem;color:var(--gold2);margin-top:5px;letter-spacing:.5em;opacity:0;animation:track 1.4s 1s cubic-bezier(.2,.9,.2,1) forwards;white-space:nowrap}
+@keyframes track{to{letter-spacing:.14em;opacity:1}}
+.uline{height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));margin-top:5px;animation:uw 1.2s 1.6s ease forwards}@keyframes uw{to{width:100%}}
+nav{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{color:#d6d9e0;text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:6px;transition:color .2s,background .2s}
+nav a:hover{color:#fff;background:#1b1c22}
+nav a.cta{background:var(--gold);color:#111;font-weight:700}nav a.cta:hover{background:var(--gold2);color:#111}
+/* credit strip */
+.credit{position:relative;overflow:hidden;background:linear-gradient(90deg,#b8860b,#f2c94c,#b8860b);color:#111;text-align:center;font-weight:700;font-size:.95rem;padding:9px 12px;letter-spacing:.02em}
+.credit::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+/* hero */
+.hero{background:#fff;border-bottom:1px solid var(--bd);padding:30px 0 26px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--mut);max-width:620px}
+/* common */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05);margin-bottom:16px;animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hide{display:none}main{padding:24px 0 8px}
+label{font-size:.74rem;color:var(--mut);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+input,select{width:100%;background:#fff;color:var(--tx);border:1px solid #cfd4dc;border-radius:8px;padding:10px 12px;font-size:1rem;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+button{font-family:inherit;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
+button:hover{background:#2a2c35}button:active{transform:scale(.97)}
+button.g{background:#fff;color:var(--tx);border:1px solid #cfd4dc}button.g:hover{background:#f1f2f5}
+.f{display:grid;gap:14px;max-width:420px}.hello{font-size:1.3rem;font-weight:700;margin:0}.sub{color:var(--mut);margin:2px 0 14px}
+h2{font-size:1.1rem;margin:26px 0 10px}
+.dash{display:grid;grid-template-columns:minmax(230px,290px) 1fr;gap:16px;margin-bottom:16px}@media(max-width:720px){.dash{grid-template-columns:1fr}}.dash .card{margin:0}
+.gauge{position:relative;width:min(100%,240px);aspect-ratio:1;margin:0 auto}.gauge svg{width:100%;height:100%}
+.tr{fill:none;stroke:#e8eaf0;stroke-width:14}.pg{fill:none;stroke:var(--c,var(--ok));stroke-width:14;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.9,.2,1),stroke .5s}
+.tk{transition:transform 1s;transform-origin:100px 100px}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.pct{font-size:clamp(2rem,8vw,2.8rem);font-weight:700;font-variant-numeric:tabular-nums}
+.lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:700;color:#fff}.ok{background:var(--ok)}.wn{background:var(--wn)}.bad{background:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.chip{background:#f8f9fb;border:1px solid var(--bd);border-radius:10px;padding:11px}.chip b{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.cards .card{margin:0}
+.mc{animation-delay:var(--d,0ms)}
+.mt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.mt b{font-size:1.05rem}
+.mb{height:8px;background:#e8eaf0;border-radius:8px;overflow:hidden;margin:10px 0 14px}.mb i{display:block;height:100%;width:0;border-radius:8px;background:var(--c);transition:width 1s cubic-bezier(.2,.9,.2,1)}
+.ab{display:flex;gap:8px;align-items:center}.ab input{text-align:center;font-weight:700;font-size:1.1rem}.ab button{padding:8px 16px;font-size:1.15rem}
+.msg{font-size:.84rem;color:var(--mut);margin:10px 0 0}.pv{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600}.note{font-size:.8rem;color:var(--mut)}#cal p{margin:8px 0;font-size:.88rem}
+/* contact */
+.contact{background:#fff;border-top:1px solid var(--bd);margin-top:34px;padding:38px 0}
+.contact h2{margin:0 0 6px;font-size:1.5rem}.contact .lead{color:var(--mut);margin:0 0 20px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.ci{display:block;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:18px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ci:hover{border-color:var(--gold);box-shadow:0 6px 20px rgba(16,24,40,.08);transform:translateY(-3px)}
+.ci small{display:block;color:var(--mut);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}.ci b{display:block;font-size:1.1rem;margin-top:4px;word-break:break-all}
+/* footer */
+footer{background:var(--ink);color:#c5c9d3;padding:26px 0;text-align:center;font-size:.88rem}
+footer .fb{font-family:Outfit,sans-serif;font-weight:700;font-size:1.3rem;color:#fff}footer .fb em{font-style:normal;color:var(--gold2)}
+footer a{color:var(--gold2);text-decoration:none}
+.dl{display:flex;gap:8px;flex-wrap:wrap}.dl label{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--tx);border:1px solid #cfd4dc;border-radius:8px;padding:8px 12px;cursor:pointer;margin:0;font-weight:500}.dl input{width:auto}.dl label:has(input:checked){border-color:var(--gold);background:#fff6dc}
+.dis{position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.82);display:grid;place-items:center;padding:16px;animation:fadeo .35s both}
+.dis.out{animation:fadex .3s forwards}
+.disb{background:#fff;max-width:480px;width:100%;border-radius:14px;border-top:5px solid var(--gold);padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:pop .45s cubic-bezier(.2,.9,.2,1) both}
+.disb h3{margin:0 0 4px;font-size:1.25rem}.disb .wi{width:42px;height:42px;border-radius:50%;background:#fff6dc;color:#9a7208;font-weight:800;font-size:1.4rem;display:grid;place-items:center;margin-bottom:12px;border:2px solid var(--gold)}
+.disb ul{padding-left:20px;margin:12px 0 18px;color:#2d3340;font-size:.94rem}.disb li{margin-bottom:8px}.disb button{width:100%;background:var(--gold);color:#111;font-size:1rem;padding:13px}.disb button:hover{background:var(--gold2)}
+@keyframes fadeo{from{opacity:0}}@keyframes fadex{to{opacity:0;visibility:hidden}}@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.95)}}
+body.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.wm span,.sub2,.mono text{opacity:1;transform:none;letter-spacing:.14em}.uline{width:100%}.mono .ln{stroke-dashoffset:0}}
+</style>
+</head>
+<body class="lock">
+<div class="dis" id="dis" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="disb">
+  <div class="wi">!</div><h3 id="dt">Disclaimer</h3>
+  <ul>
+    <li>This website is made <b>only for PVPSIT students</b> (Prasad V Potluri Siddhartha Institute of Technology).</li>
+    <li>It is accurate <b>only for PVPSIT III B.Tech students (Semester 2)</b>, because it follows the PVPSIT III B.Tech (PVP23) academic calendar, holidays and the ECE Sec-I timetable for 2026-27.</li>
+    <li>If you are from another college or another year, the results will <b>not be accurate</b>.</li>
+    <li>Results are an estimate. Always confirm with your official college attendance record.</li>
+  </ul>
+  <button id="dok">OK, I understand</button>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Syntarica Networks Pvt Ltd">
+    <svg class="mono" viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc7a"/><stop offset=".5" stop-color="#d4a017"/><stop offset="1" stop-color="#9a7208"/></linearGradient></defs>
+      <path class="ln" d="M2 40 C30 34 60 36 118 33"/><path class="ln" d="M8 48 C40 44 70 46 112 42"/>
+      <text x="50" y="52">N</text><text class="s" x="33" y="52">S</text></svg>
+    <div><div class="wm" aria-label="Syntarica"><span style="--i:0">S</span><span style="--i:1">y</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">r</span><span style="--i:6">i</span><span style="--i:7">c</span><span style="--i:8">a</span></div>
+    <div class="sub2">Networks Pvt Ltd</div><div class="uline"></div></div>
+  </a>
+  <nav><a href="#top">Calculator</a><a href="#contact">Contact</a><a class="cta" href="tel:+917995534761">Call 7995534761</a></nav>
+</div></header>
+<div class="credit">★ Developed by Syntarica Networks Pvt Ltd ★</div>
+<section class="hero" id="top"><div class="wrap"><h1>ECE Attendance Calculator</h1><p>Plan your attendance month by month for PVPSIT III B.Tech, Semester 2 (classes counted from 1 Dec 2026). Enter your attendance till last month and see exactly how many classes you can skip.</p></div></section>
+
+<main class="wrap">
+  <section class="card" id="v1">
+    <p class="hello">Student details</p><p class="sub">Enter your roll number and name to get started.</p>
+    <div class="f">
+      <div><label>Roll number</label><input id="roll" placeholder="e.g. 24501A0405" autocapitalize="characters"></div>
+      <div><label>Full name</label><input id="name" placeholder="Your name"></div>
+      <button id="go">Continue</button><div class="note" id="err" style="color:var(--bad)"></div>
+    </div>
+  </section>
+
+  <div id="v2" class="hide">
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><p class="hello" id="hi"></p><div class="sub" id="rl" style="margin:0"></div></div>
+      <div style="display:flex;gap:8px;align-items:center"><span id="sem" style="background:#0d0d10;color:#f2c94c;padding:8px 14px;border-radius:99px;font-size:.8rem;font-weight:700;white-space:nowrap">III B.Tech · Semester 2</span><button class="g" id="edit">Change student</button></div>
+    </section>
+
+    <div class="dash">
+      <section class="card"><div class="gauge"><svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="84"/><circle class="pg" id="pg" cx="100" cy="100" r="84"/><g class="tk" id="tk"><line x1="100" y1="4" x2="100" y2="24" stroke="#14171f" stroke-width="3" stroke-linecap="round" opacity=".7"/></g></svg>
+        <div class="mid"><div class="lbl" id="rl2">Projected</div><div class="pct" id="pc">0.0%</div><div><span class="badge ok" id="bd">—</span></div></div></div></section>
+      <section class="card">
+        <div class="stats">
+          <div class="chip"><label>Held till last month</label><b id="c1">0</b></div>
+          <div class="chip"><label>Last month attendance</label><b id="c2">0%</b></div>
+          <div class="chip"><label>Projected total held</label><b id="c3">0</b></div>
+          <div class="chip"><label>Projected present</label><b id="c4">0</b></div>
+        </div>
+        <p class="msg" id="vd" style="font-size:.95rem;font-weight:600;color:var(--tx)"></p>
+      </section>
+    </div>
+
+    <h2>1. Your attendance till last month</h2>
+    <section class="card"><div class="row">
+      <div><label>Attendance is up to the end of</label><select id="base"></select></div>
+      <div><label>I will enter my</label><select id="mode"><option value="abs">Classes absent</option><option value="pct">Attendance %</option></select></div>
+      <div><label id="vl">Classes absent</label><input id="val" type="number" min="0" step="any" value="0"></div>
+      <div><label>Are you in Honors / Minors?</label><select id="hm"><option value="0">No</option><option value="1">Yes</option></select></div>
+      <div><label>Required %</label><input id="rq" type="number" min="1" max="99"></div>
+      <div id="ttn" class="note" style="grid-column:1/-1;display:none;background:#fff6dc;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;color:#4a3a05"></div>
+      <div id="dwrap" style="grid-column:1/-1"><label>Days with 7 classes (select all that apply). Other weekdays count as 6 classes.</label><div class="dl"><label><input type="checkbox" value="1">Mon</label><label><input type="checkbox" value="2">Tue</label><label><input type="checkbox" value="3">Wed</label><label><input type="checkbox" value="4">Thu</label><label><input type="checkbox" value="5">Fri</label></div></div>
+    </div></section>
+
+    <h2>2. Plan each month: how many classes will you skip?</h2>
+    <div class="cards" id="cards"></div>
+
+    <section class="card" style="margin-top:16px"><details><summary>Calendar and holidays used</summary><div id="cal"></div></details></section>
+  </div>
+</main>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Contact Syntarica Networks</h2>
+  <p class="lead">Need a website, app or software for your business or college? Get in touch with us.</p>
+  <div class="cg">
+    <a class="ci" href="tel:+917995534761"><small>Phone</small><b>7995534761</b></a>
+    <a class="ci" href="mailto:admin@syntaricanetworks.in"><small>Email</small><b>admin@syntaricanetworks.in</b></a>
+    <a class="ci" href="https://wa.me/917995534761" target="_blank" rel="noopener"><small>WhatsApp</small><b>Chat with us</b></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="fb">Syntarica <em>Networks Pvt Ltd</em></div>
+<p style="margin:8px 0 0">📞 <a href="tel:+917995534761">7995534761</a> &nbsp;·&nbsp; ✉ <a href="mailto:admin@syntaricanetworks.in">admin@syntaricanetworks.in</a></p>
+<p style="margin:8px 0 0;font-size:.8rem;color:#8b90a0">Always verify final figures with your official college record. © 2026 Syntarica Networks Pvt Ltd</p></div></footer>
+<script>
+//CORE
+var WIN={1:[["2026-06-29","2026-08-22"],["2026-08-31","2026-10-17"],["2026-10-26","2026-10-31"]],2:[["2026-11-30","2027-01-09"],["2027-01-18","2027-01-30"],["2027-02-08","2027-04-03"]]};
+var HOL={"2026-08-15":"Independence Day","2026-09-04":"Sri Krishnastami","2026-09-14":"Vinayaka Chavithi","2026-10-02":"Gandhi Jayanti","2026-10-19":"Mahanavami","2026-10-20":"Vijaya Dasami","2026-11-30":"Declared holiday","2026-12-25":"Christmas","2027-01-26":"Republic Day"};
+function pd(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var CFG={hm:false,d7:[]};
+var TT={2:{reg:[6,7,7,7,6,6],hm:[7,7,7,7,7,7]}};
+function perDay(sem,d){var s=iso(d),w=d.getDay(),n=d.getDate(),ok=false;
+ WIN[sem].forEach(function(r){if(s>=r[0]&&s<=r[1])ok=true});
+ if(!ok||w===0||HOL[s]||(w===6&&n>=8&&n<=14))return 0;if(TT[sem])return TT[sem][CFG.hm?"hm":"reg"][w-1];return w===6?6:(CFG.hm||CFG.d7.indexOf(w)>-1?7:6)}
+function classesIn(sem,a,b){var t=0;for(var d=pd(a),e=pd(b);d<=e;d.setDate(d.getDate()+1))t+=perDay(sem,d);return t}
+function monthsOf(sem){var w=WIN[sem],s=pd(w[0][0]),e=pd(w[w.length-1][1]),out=[],d=new Date(s.getFullYear(),s.getMonth(),1);
+ while(d<=e){var k=iso(d).slice(0,7),last=new Date(d.getFullYear(),d.getMonth()+1,0),c=classesIn(sem,k+"-01",iso(last));
+  if(c>0)out.push({key:k,end:iso(last),n:c,label:d.toLocaleString("en-IN",{month:"long",year:"numeric"})});d.setMonth(d.getMonth()+1)}
+ return out}
+//ENDCORE
+var KEY="ece-att-v4",C=527.8,$=function(i){return document.getElementById(i)};
+var D={roll:"",name:"",sem:0,base:null,mode:"abs",val:0,req:75,skip:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(var k in s)D[k]=s[k]}catch(e){}
+function sync(){CFG.hm=!!D.hm;CFG.d7=D.d7||[]}
+sync();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function num(v){v=parseFloat(v);return isNaN(v)||v<0?0:v}
+function tween(el,to,dec,suf){var f=el._v||0;el._v=to;var t0=performance.now();(function k(n){var q=Math.min(1,(n-t0)/800),e=1-Math.pow(1-q,3);el.textContent=(f+(to-f)*e).toFixed(dec)+suf;if(q<1)requestAnimationFrame(k)})(t0)}
+function st(p,h){var r=D.req;return !h?["ok","No data"]:p>=r?["ok","Safe"]:p>=r-10?["wn","Condonation zone"]:["bad","Shortage"]}
+function todayISO(){return iso(new Date())}
+function defaults(){D.sem=2;var ks=monthsOf(2).map(function(m){return m.key});if(D.base&&ks.indexOf(D.base)<0)D.base=null;
+ if(D.base===null){var cur=todayISO().slice(0,7),prev="";monthsOf(D.sem).forEach(function(m){if(m.key<cur)prev=m.key});D.base=prev}}
+function build(){var ms=monthsOf(D.sem),b=$("base");
+ b.innerHTML='<option value="">Semester start (nothing yet)</option>'+ms.map(function(m){return'<option value="'+m.key+'">'+m.label+' (month end)</option>'}).join("");b.value=D.base;
+ var w=$("cards");w.innerHTML="";
+ ms.filter(function(m){return m.key>(D.base||"")}).forEach(function(m,i){var c=document.createElement("div");c.className="card mc";c.dataset.k=m.key;c.style.setProperty("--d",i*80+"ms");
+  c.innerHTML='<div class="mt"><b>'+m.label+'</b><span class="badge ok">—</span></div><div class="lbl">'+m.n+' classes this month</div><div class="pv">0%</div><div class="mb"><i></i></div>'+
+  '<label>Classes you want to skip</label><div class="ab"><button class="g" data-d="-1">−</button><input type="number" min="0" value="'+(D.skip[m.key]||0)+'"><button data-d="1">+</button></div><p class="msg"></p>';
+  w.appendChild(c)});
+ var cl=[];WIN[D.sem].forEach(function(r){cl.push(pd(r[0]).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" → "+pd(r[1]).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}))});
+ $("cal").innerHTML="<p><b>Instruction periods counted:</b><br>"+cl.join("<br>")+"</p><p>Mid exams, preparation/practicals, end exams and Dasara/Pongal vacations are <b>not</b> counted.</p><p><b>Class rules:</b> "+rulesText()+"</p><p><b>Holidays skipped:</b><br>"+Object.keys(HOL).filter(function(k){return k>=WIN[D.sem][0][0]}).map(function(k){return pd(k).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" – "+HOL[k]}).join("<br>")+"</p><p class='note'>2027 holidays other than Republic Day were not in the holiday list provided.</p>"}
+function update(){
+ var sem=D.sem,ms=monthsOf(sem),baseM=ms.filter(function(m){return m.key===D.base})[0];
+ var held=baseM?classesIn(sem,WIN[sem][0][0],baseM.end):0,att;
+ if(D.mode==="pct")att=Math.round(held*Math.min(100,D.val)/100);else att=held-Math.min(held,Math.floor(D.val));
+ var p0=held?att/held*100:0,s0=st(p0,held);
+ tween($("c1"),held,0,"");tween($("c2"),p0,1,"%");
+ var H=held,A=att,last=null;
+ document.querySelectorAll(".mc").forEach(function(c){var m=ms.filter(function(x){return x.key===c.dataset.k})[0],sk=Math.min(Math.floor(num(D.skip[m.key])),m.n);
+  var mx=Math.max(0,Math.min(m.n,Math.floor(A+m.n-D.req/100*(H+m.n)+1e-9)));
+  H+=m.n;A+=m.n-sk;var p=A/H*100,x=st(p,H),b=c.querySelector(".badge");
+  tween(c.querySelector(".pv"),p,1,"%");b.textContent=x[1];b.className="badge "+x[0];
+  var bar=c.querySelector(".mb i");bar.style.width=Math.min(100,p)+"%";c.style.setProperty("--c","var(--"+x[0]+")");
+  c.querySelector(".msg").textContent=mx>=m.n?"You can skip all "+m.n+" and still stay ≥ "+D.req+"%.":mx>0?"Max safe skips this month: "+mx+" (stay ≥ "+D.req+"% at month end).":"No safe skips — even 0 skips leaves you below "+D.req+"%.";
+  last=p});
+ var p=H?A/H*100:0,f=st(p,H);
+ $("rl2").textContent=document.querySelectorAll(".mc").length?"Projected":"Attendance";
+ tween($("pc"),p,1,"%");tween($("c3"),H,0,"");tween($("c4"),A,0,"");$("bd").textContent=f[1];$("bd").className="badge "+f[0];
+ var pg=$("pg");pg.style.setProperty("--c","var(--"+f[0]+")");pg.style.strokeDashoffset=C*(1-Math.min(100,p)/100);$("tk").style.transform="rotate("+D.req*3.6+"deg)";
+ var m;if(!H)m="Select the month your attendance is updated till.";
+ else if(p>=D.req){var b=Math.floor(100*A/D.req-H+1e-9);m="You're safe at "+p.toFixed(1)+"%. After this plan you could still miss "+b+" more class"+(b==1?"":"es")+" and stay ≥ "+D.req+"%."}
+ else{var x=Math.ceil((D.req*H-100*A)/(100-D.req)-1e-9);m="Below "+D.req+"% — you'd need to attend the next "+x+" class"+(x==1?"":"es")+" in a row to recover."}
+ $("vd").textContent=m}
+function show(v){$("v1").classList.toggle("hide",v!==1);$("v2").classList.toggle("hide",v!==2);var e=$(v===1?"v1":"v2");e.style.animation="none";void e.offsetWidth;e.style.animation="rise .7s both"}
+function dash(){defaults();$("hi").textContent="Hi, "+D.name+" 👋";$("rl").textContent="Roll No: "+D.roll;$("sem").value=D.sem;$("mode").value=D.mode;$("val").value=D.val||0;$("rq").value=D.req;$("hm").value=D.hm?"1":"0";dayUI();
+ $("vl").textContent=D.mode==="pct"?"Attendance % till then":"Classes absent till then";build();show(2);update()}
+$("go").onclick=function(){var r=$("roll").value.trim().toUpperCase(),n=$("name").value.trim();if(r.length<5||n.length<2){$("err").textContent="Please enter a valid roll number and name.";return}D.roll=r;D.name=n;save();dash()};
+$("edit").onclick=function(){$("roll").value=D.roll;$("name").value=D.name;show(1)};
+$("sem").onchange=function(){D.sem=+this.value;D.base=null;D.skip={};defaults();save();dash()};
+$("base").onchange=function(){D.base=this.value;save();build();update()};
+$("mode").onchange=function(){D.mode=this.value;$("vl").textContent=D.mode==="pct"?"Attendance % till then":"Classes absent till then";save();update()};
+$("val").oninput=function(){D.val=num(this.value);save();update()};
+$("rq").oninput=function(){D.req=Math.min(99,Math.max(1,num(this.value)||75));save();update()};
+function rulesText(){var N=["","Mon","Tue","Wed","Thu","Fri"];if(D.sem===2)return "ECE III B.Tech Sec-I timetable (w.e.f. 30-11-2026): "+(D.hm?"Honors/Minors 7 classes Mon–Sat":"Mon 6, Tue 7, Wed 7, Thu 7, Fri 6, Sat 6")+", Sundays and 2nd Saturdays = holiday.";return (D.hm?"Honors/Minors: Mon–Fri = 7 classes each":((D.d7&&D.d7.length)?"7 classes on "+D.d7.map(function(x){return N[x]}).join(" & ")+", 6 classes on your other weekdays":"6 classes on every weekday (Mon–Fri)"))+", Saturday = 6 classes, Sundays and 2nd Saturdays = holiday."}
+function dayUI(){document.querySelectorAll("#dwrap input").forEach(function(b){b.checked=(D.d7||[]).indexOf(+b.value)>-1});$("dwrap").style.display=(D.hm||D.sem===2)?"none":"";$("ttn").style.display=D.sem===2?"":"none";$("ttn").textContent="Timetable applied: ECE III B.Tech Sec-I, II Semester (w.e.f. 30-11-2026). "+(D.hm?"Honors/Minors: 7 classes every day, Mon to Sat.":"Classes per day: Mon 6, Tue 7, Wed 7, Thu 7, Fri 6, Sat 6 (the 7th period on Mon, Fri and Sat is Honors/Minors).")}
+$("hm").onchange=function(){D.hm=this.value==="1";sync();dayUI();save();build();update()};
+$("dwrap").addEventListener("change",function(e){var a=[];document.querySelectorAll("#dwrap input").forEach(function(b){if(b.checked)a.push(+b.value)});D.d7=a;sync();save();build();update()});
+$("cards").addEventListener("input",function(e){var c=e.target.closest(".mc");if(!c)return;D.skip[c.dataset.k]=Math.floor(num(e.target.value));save();update()});
+$("cards").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.closest(".mc"),i=c.querySelector("input"),v=Math.max(0,Math.floor(num(i.value))+ +b.dataset.d);i.value=v;D.skip[c.dataset.k]=v;save();update()});
+if(D.roll&&D.name)dash();else show(1);
+var dis=$("dis");$("dok").focus();
+$("dok").onclick=function(){dis.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){dis.style.display="none"},320)};
+</script>
+</body>
+</html>
